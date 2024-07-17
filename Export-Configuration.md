@@ -26,6 +26,10 @@ A flag to enable floating footer, so buttons of form footer are floating when th
 
 The force_quotes option for CSV ruby library. It's disabled by default.
 
+## formats
+
+It defaults to :csv and :xlsx. If you need to add another mime type for the export action you can do it here.
+
 ## label <small><em>local</em></small>
 
 The heading used for the Export form. Normally this heading is based on the core's label.
