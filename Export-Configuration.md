@@ -2,9 +2,28 @@
 
 When it's enabled, it allows to the user to choose downloading the whole data or just the current page, if it's disabled it will force to use the default setting, controlled by `default_full_download` setting. It's enabled by default.
 
+## columns
+
+The set of columns used for the export action. These columns will be exported, but user can unselect some of them if `show_form` is enabled.
+
+```rb
+config.export.columns = [:vendor, :project, :percent, :balance, :total]
+```
+
 ## default_delimiter <small><em>global local</em></small>
 
 The column delimiter for the CSV used by default, it defaults to `,`. When `show_form` is enabled, the user can change the default setting in the form.
+
+## default_deselected_columns
+
+When `show_form` is enabled, the user can select what columns want to include in the export, all columns defined in export action are selected by default, except the columns listed in this setting.
+
+```rb
+config.export.columns = [:vendor, :project, :percent, :balance, :total]
+config.export.default_deselected_columns = [:percent] # these columns are not selected by default
+```
+
+The setting has no usage if `show_form` is disabled, as export action will export all columns in `export.columns`.
 
 ## default_file_format <small><em>global local</em></small>
 
