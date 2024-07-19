@@ -2,7 +2,32 @@ Some export formats supports adding format to the cell. The cell format options 
 
 CSV doesn't support cell formatting, so any format returned by helpers will be ignored, and formats set in `export_options[:csv]` too.
 
-## XLSX
+## Header styles
+
+The styles for header can be defined in the helper, overriding `export_column_header_style`, with gets two arguments: column and format. It returns `{sz: 11, b: true, bg_color: "69B5EF", fg_color: "FF", alignment: {horizontal: :center}}` for `:xlsx` format by default.
+
+If the style for the header includes `:width`, then it will be used for the column's width instead of the width defined in `export_options[format]`.
+
+```ruby
+  def export_column_header_style(column, format)
+    if format == :xlsx
+      styles = super
+      if column.name.in? %i[comments]
+        styles.merge(alignment: {wrapText: 'true'})
+      else
+        styles
+      end
+    else
+      super
+    end
+  end
+```
+
+If the `export_column_header_style` is overrided and calls `super` to extend the default options, it must use `merge`, don't use `[:key] =` setter or `merge!`, as the default header style is cached with an instance variable, so it's shared by all columns.
+
+## Options per format
+
+### XLSX
 
 The format options supported are the ones supported by [add_style method](https://rubydoc.info/github/caxlsx/caxlsx/Axlsx%2FStyles:add_style) of Caxlsx gem. Also, `:width` is supported only in `export_options` of the column, and `export_column_header_style` helper, not in column override or export UI. If no width is defined for a column, `:auto` is used.
 
