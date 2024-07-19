@@ -2,7 +2,7 @@
 
 If you want to customize the exported value of a column, you can define a specially named method in your helper file. The format is `#{class_name}_#{column_name}_export_column` or `#{column_name}_export_column`. So, for example, to customize the `:username` column displayed on your UsersController, you would add a `user_username_export_column` method to your UsersHelper file, or `username_export_column` which would be used by any model with username column if not using `clear_helpers` in the ApplicationController. If you want to override username columns in all models, add a `username_export_column` method to your ApplicationHelper file.
 
-This override method accepts two arguments: the entire record object and the exported format, e.g. `:csv` or `:xlsx`. The method must return a value, and optionally a Hash with format options, see [[Format Options]].
+This override method accepts two arguments: the entire record object and the exported format, e.g. `:csv` or `:xlsx`. The method must return a value, and optionally a Hash with format options, see [[Cell Format Options]].
 
 ## UI Helper
 
