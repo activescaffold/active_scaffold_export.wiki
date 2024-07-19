@@ -52,3 +52,17 @@ module ApplicationHelper
     end
   end
 ```
+
+## Header label
+
+The header labels can be overrided, to use something different than `column.label` by defining `format_export_column_header_name`, which gets one argument, column:
+
+```ruby
+def format_export_column_header_name(column)
+  if column == :comments
+    'Internal Comments'
+  else
+    super
+  end
+end
+```
