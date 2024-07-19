@@ -1,3 +1,3 @@
 * [[Export Configuration]]
 * [[Helper Overrides]]
-* [[Format Options]]
+* [[Cell Format Options]]
