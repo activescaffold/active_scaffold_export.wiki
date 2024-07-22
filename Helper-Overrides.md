@@ -1,3 +1,17 @@
+The format of exported data depends on the requested format to export.
+
+When exporting to xlsx, columns are exported without formatting, but exporting to csv requires to convert some columns to string, using `format_value_for_csv` to convert them, which receives just the value to format, and it converts with the following rules:
+
+* `active_scaffold_config.list.empty_field_text` when value is empty
+* `I18n.l` with `:default` format when the value is a `Time` or `Date`
+* `true` and `false` are translated
+* `to_s` is called for other classes
+
+Exporting associations works in the same way for any format when there are associated records:
+
+* For singular associations, it calls `to_label` in the associated record. The helper `format_singular_association_export_column` can be overrided to change the default behaviour for singular associations, it gets two arguments: the associated record and the requested format.
+* For collection associations, it exports the first three associated records, calling `to_label` and joining with `,`. The helper `format_plural_association_export_column` can be overrided to change the default behaviour for singular associations, it gets two arguments: the associated records and the requested format.
+
 ## Column Helper
 
 If you want to customize the exported value of a column, you can define a specially named method in your helper file. The format is `#{class_name}_#{column_name}_export_column` or `#{column_name}_export_column`. So, for example, to customize the `:username` column displayed on your UsersController, you would add a `user_username_export_column` method to your UsersHelper file, or `username_export_column` which would be used by any model with username column if not using `clear_helpers` in the ApplicationController. If you want to override username columns in all models, add a `username_export_column` method to your ApplicationHelper file.
