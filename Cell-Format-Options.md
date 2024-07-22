@@ -43,3 +43,13 @@ conf.columns['actions'].export_options = {
       }
     }
 ```
+
+After all data has been added to the worksheet, `customize_xlsx` controller method is called to allow any other customization, such as changing column widths, adding charts, and so on. The method receives one argument, the `Axlsx::Package` instance.
+
+It's possible to customize the tab name in the worksheet, overriding `worksheet_name` method in the controller, it defaults to `active_scaffold_config.label`, replacing forbidden characters with '-', and truncating the name to 31 characters, the maximum allowed by MS Excel, using the default options for [truncate rails method](https://api.rubyonrails.org/classes/String.html#method-i-truncate). It's possible to override these defaults overriding the method and calling super with options hash, the options hash will be used to call `truncate`, and `:replace` option will be used to replace forbidden characters.
+
+```ruby
+def worksheet_name(options = {})
+  super replace: '_', omission: '' # replace forbidden characters with _, don't add suffix when truncating
+end
+```
