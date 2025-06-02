@@ -18,6 +18,8 @@ If you want to customize the exported value of a column, you can define a specia
 
 This override method accepts two arguments: the entire record object and the exported format, e.g. `:csv` or `:xlsx`. The method must return a value, and optionally a Hash with format options, see [[Cell Format Options]].
 
+When grouped search is used, with field search, the helper override will use `grouped_export_column` suffix instead of `export_column`.
+
 ## UI Helper
 
 If the column is using a list_ui, it's possible to define a helper method for export action matching the list_ui name, `active_scaffold_export_#{list_ui}`. This helper gets three arguments, record, column and format, and a named argument ui_options with the options defined with list_ui, or `column.options`.
