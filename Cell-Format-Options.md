@@ -38,6 +38,7 @@ conf.columns['actions'].export_options = {
       xlsx: {
         width: 50,
         alignment: {wrapText: 'true'},
+        b: true,
         fg_color: 'FF000000',
         bg_color: 'FFFFFFED'
       }
